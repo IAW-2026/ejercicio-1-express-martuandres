@@ -4,10 +4,16 @@ const app = express();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static('public')); // nivel 1
 
-// Ruta raíz
+// Ruta raíz ORIGINAL
+// app.get('/', (req, res) => {
+//   res.send('Hola mundo!');
+// });
+
+//Ruta raíz CAMBIADA
 app.get('/', (req, res) => {
-  res.send('Hola mundo!');
+  res.sendFile(__dirname + '/public/index.html');
 });
 
 // Middleware básico para manejo de errores
@@ -21,3 +27,11 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor ejecutándose en el puerto ${PORT}`);
 }); 
+
+app.get('/acerca', (req, res) => {
+  res.sendFile(__dirname + '/public/acerca.html');
+});
+
+app.get('/contacto', (req, res) => {
+  res.sendFile(__dirname + '/public/contacto.html');
+});
